@@ -13,6 +13,7 @@ Incluye:
 
 # Para conectar el DBMS con PGADMIN se usa el siguiente comando.
 (PGADMIN es el administrador de nuestra DBMS, nos permite ver de manera visual nuestra Base de Datos).
+
 docker run --rm -p 5050:80 -e "PGADMIN_DEFAULT_EMAIL=usuario@servilimar.com" -e "PGADMIN_DEFAULT_PASSWORD=limar#123" dpage/pgadmin4
 
 # Acceso a PGADMIN.
