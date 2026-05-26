@@ -1,0 +1,123 @@
+INSERT INTO City (city_name, postal_code) VALUES
+('Cali', '760001'),
+('Bogotá', '110111'),
+('Medellín', '050001'),
+('Barranquilla', '080001'),
+('Cartagena', '130001'),
+('Palmira', '763021'),
+('Yumbo', '760510'),
+('Buga', '760020'),
+('Tuluá', '763022'),
+('Jamundí', '760030');
+
+INSERT INTO "User" (first_name, last_name, user_type, condition, city_id) VALUES
+('Ana', 'Gomez', 'Cliente', 'Embarazo', 1),
+('Carlos', 'Perez', 'Cliente', 'Adulto Mayor', 1),
+('Beatriz', 'Lasso', 'Cliente', 'Silla de Ruedas', 3),
+('David', 'Martinez', 'Cliente', NULL, 2),
+('Eduardo', 'Sanz', 'Proveedor', NULL, 4),
+('Fabiola', 'Ruiz', 'Proveedor', NULL, 5),
+('Gustavo', 'Henao', 'Proveedor', NULL, 6),
+('Helen', 'Vargas', 'Empleado', NULL, 1),
+('Ivan', 'Cordoba', 'Empleado', NULL, 2),
+('Jenny', 'Zuniga', 'Empleado', NULL, 1);
+
+
+INSERT INTO Client (user_id) VALUES
+(1), -- Ana Gomez
+(2), -- Carlos Perez
+(3), -- Beatriz Lasso
+(4); -- David Martinez
+
+
+INSERT INTO Supplier (user_id, nit, area) VALUES
+(5, '800.123.456-1', 'Suministro de Papelería'),
+(6, '900.789.012-2', 'Mantenimiento de Redes'),
+(7, '811.456.789-3', 'Limpieza y Desinfección');
+
+INSERT INTO "User" (first_name, last_name, user_type, condition, city_id) VALUES
+('Luis', 'Torres', 'Proveedor', NULL, 3),
+('Marta', 'Castro', 'Proveedor', NULL, 1),
+('Oscar', 'Patiño', 'Proveedor', NULL, 2),
+('Patricia', 'Diaz', 'Proveedor', NULL, 4),
+('Ramon', 'Valdez', 'Proveedor', NULL, 6),
+('Sofia', 'Mendez', 'Proveedor', NULL, 1),
+('Tomas', 'Prado', 'Proveedor', NULL, 7);
+
+INSERT INTO Supplier (user_id, nit, area) VALUES
+(11, '820.111.222-4', 'Seguridad Privada'),
+(12, '830.333.444-5', 'Soporte de Software'),
+(13, '840.555.666-6', 'Cafetería e Insumos'),
+(14, '850.777.888-7', 'Equipos de Cómputo'),
+(15, '860.999.000-8', 'Servicio de Mensajería'),
+(16, '870.121.232-9', 'Muebles de Oficina'),
+(17, '880.343.454-0', 'Consultorías Externas');
+
+INSERT INTO Employee (user_id, position, department) VALUES
+(8, 'Auxiliar de Atención', 'Atención al Cliente'),
+(9, 'Consultor Senior', 'Consultoría'),
+(10, 'Analista de Despachos', 'Operaciones y Entrega');
+
+INSERT INTO "User" (first_name, last_name, user_type, condition, city_id) VALUES
+('Walter', 'Rojas', 'Empleado', NULL, 1),
+('Ximena', 'Rios', 'Empleado', NULL, 2),
+('Yolanda', 'Ortiz', 'Empleado', NULL, 3),
+('Zacarias', 'Pena', 'Empleado', NULL, 4),
+('Andres', 'Silva', 'Empleado', NULL, 5),
+('Camila', 'Giraldo', 'Empleado', NULL, 6),
+('Daniel', 'Franco', 'Empleado', NULL, 7);
+
+INSERT INTO Employee (user_id, position, department) VALUES
+(18, 'Coordinador de Recepción', 'Operaciones y Entrega'),
+(19, 'Orientador General', 'Atención al Cliente'),
+(20, 'Asesor Comercial', 'Ventas'),
+(21, 'Líder de Soporte', 'Tecnología'),
+(22, 'Auditor de Servicios', 'Calidad'),
+(23, 'Especialista de Entrega', 'Operaciones y Entrega'),
+(24, 'Auxiliar Administrativo', 'Administración');
+
+INSERT INTO "User" (first_name, last_name, user_type, condition, city_id) VALUES
+('Felipe', 'Bermudez', 'Cliente', NULL, 8),
+('Gloria', 'Valencia', 'Cliente', 'Adulto Mayor', 9),
+('Hugo', 'Marín', 'Cliente', 'Silla de Ruedas', 10),
+('Isabel', 'Cifuentes', 'Cliente', 'Embarazo', 1),
+('Jorge', 'Herrera', 'Cliente', NULL, 2),
+('Karla', 'Molina', 'Cliente', NULL, 3);
+
+INSERT INTO Client (user_id) VALUES (25), (26), (27), (28), (29), (30);
+
+INSERT INTO Notification (user_id, way, message, status) VALUES
+(1, 'SMS', 'Su registro en Servicios LiMar ha sido exitoso. Ya puede pedir turnos.', 'Enviado'),
+(2, 'Correo', 'Estimado Carlos, su cuenta ha sido activada en el sistema LiMar.', 'Entregado'),
+(3, 'WhatsApp', 'Hola Beatriz, confirmamos tu registro prioritario.', 'Leído'),
+(4, 'Correo', 'David, se ha detectado un inicio de sesión desde Cali.', 'Enviado'),
+(25, 'SMS', 'Felipe, recuerda que hoy tienes un turno programado.', 'Enviado'),
+(26, 'Llamada', 'Notificación verbal de habilitación de usuario para Gloria.', 'Atendido'),
+(27, 'Correo', 'Hugo, bienvenido a la plataforma de asignación de turnos.', 'Entregado'),
+(28, 'SMS', 'Isabel, tu código de verificación de ingreso es 9872.', 'Enviado'),
+(29, 'WhatsApp', 'Jorge, un asesor se pondrá en contacto pronto.', 'Enviado'),
+(30, 'Correo', 'Karla, le damos la bienvenida oficial a la plataforma.', 'Entregado');
+
+INSERT INTO Service (service_name, description, status) VALUES
+('Despacho', 'Envío y preparación de mercancía nacional', 'Activo'),
+('Entrega de Artículos', 'Retiro de paquetes y compras en sucursal', 'Activo'),
+('Recepción de Artículos', 'Recepción e inventario de paquetes devueltos o suministros', 'Activo'),
+('Atención al Cliente', 'Resolución de peticiones, quejas, reclamos y solicitudes', 'Activo'),
+('Consultoría Especializada', 'Asesoramiento técnico y financiero personalizado', 'Activo'),
+('Soporte de Cuentas', 'Ajustes en facturas e identidades de usuario', 'Activo'),
+('Devoluciones', 'Procesamiento de garantías de fábrica', 'Activo'),
+('Afiliaciones', 'Registro de nuevos usuarios empresariales', 'Activo'),
+('Caja y Pagos', 'Pasarela de pagos presenciales y cobros', 'Activo'),
+('Certificaciones', 'Expedición de documentos oficiales de servicio', 'Activo');
+
+INSERT INTO Turn (client_id, employee_id, service_id, date, start_time, final_time, status) VALUES
+(1, 1, 4, '2026-05-26', '08:00:00', '08:20:00', 'Pendiente'),
+(2, 1, 4, '2026-05-26', '08:20:00', '08:40:00', 'Atendido'),
+(3, 4, 2, '2026-05-26', '09:00:00', '09:30:00', 'Pendiente'),
+(4, 2, 5, '2026-05-26', '10:00:00', '11:00:00', 'En Proceso'),
+(25, 3, 1, '2026-05-26', '11:00:00', '11:30:00', 'Pendiente'),
+(26, 5, 9, '2026-05-26', '11:30:00', '12:00:00', 'Atendido'),
+(27, 4, 3, '2026-05-26', '14:00:00', '14:30:00', 'Cancelado'),
+(28, 1, 4, '2026-05-26', '14:30:00', '14:50:00', 'Pendiente'),
+(29, 6, 8, '2026-05-26', '15:00:00', '15:30:00', 'Pendiente'),
+(30, 7, 10, '2026-05-26', '16:00:00', '16:20:00', 'Atendido');

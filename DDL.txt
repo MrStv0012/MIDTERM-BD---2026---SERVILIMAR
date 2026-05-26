@@ -1,0 +1,73 @@
+CREATE TABLE City (
+    city_id SERIAL PRIMARY KEY,
+    city_name VARCHAR(100) NOT NULL,
+    postal_code VARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE "User" (
+    user_id SERIAL PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    user_type VARCHAR(20) NOT NULL CHECK (user_type IN ('Cliente', 'Proveedor', 'Empleado')),
+    condition VARCHAR(150), -- Especialidades: Embarazo, adulto mayor, silla de ruedas, etc.
+    city_id INT NOT NULL,
+    CONSTRAINT fk_user_city FOREIGN KEY (city_id) REFERENCES City(city_id) ON DELETE RESTRICT
+);
+
+
+CREATE TABLE Client (
+    user_id INT PRIMARY KEY,
+    CONSTRAINT fk_client_user FOREIGN KEY (user_id) REFERENCES "User"(user_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Supplier (
+    user_id INT PRIMARY KEY,
+    nit VARCHAR(50) UNIQUE NOT NULL,
+    area VARCHAR(100) NOT NULL,
+    CONSTRAINT fk_supplier_user FOREIGN KEY (user_id) REFERENCES "User"(user_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Employee (
+    employee_id SERIAL PRIMARY KEY,
+    user_id INT UNIQUE NOT NULL,
+    position VARCHAR(100) NOT NULL,
+    department VARCHAR(100) NOT NULL,
+    CONSTRAINT fk_employee_user FOREIGN KEY (user_id) REFERENCES "User"(user_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Notification (
+    notification_id SERIAL PRIMARY KEY,
+    user_id INT NOT NULL,
+    way VARCHAR(50) NOT NULL, -- Correo, Teléfono, SMS, etc.
+    message TEXT NOT NULL,
+    sent_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(30) DEFAULT 'Enviado',
+    CONSTRAINT fk_notification_user FOREIGN KEY (user_id) REFERENCES "User"(user_id) ON DELETE CASCADE
+);
+
+
+CREATE TABLE Service (
+    service_id SERIAL PRIMARY KEY,
+    service_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    status VARCHAR(20) DEFAULT 'Activo'
+);
+
+
+CREATE TABLE Turn (
+    turn_id SERIAL PRIMARY KEY,
+    client_id INT NOT NULL,
+    employee_id INT NOT NULL,
+    service_id INT NOT NULL,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    final_time TIME NOT NULL,
+    status VARCHAR(30) DEFAULT 'Pendiente' CHECK (status IN ('Pendiente', 'Atendido', 'Cancelado', 'En Proceso')),
+    CONSTRAINT fk_turn_client FOREIGN KEY (client_id) REFERENCES Client(user_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_turn_employee FOREIGN KEY (employee_id) REFERENCES Employee(employee_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_turn_service FOREIGN KEY (service_id) REFERENCES Service(service_id) ON DELETE RESTRICT
+);
